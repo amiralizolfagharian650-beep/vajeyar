@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واژه‌یار | جعبه لایتنر</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#f3f5fa;margin:0;padding:20px;color:#243047}
+main{max-width:650px;margin:auto}
+h1{text-align:center;color:#315b9b}
+.card{background:white;padding:20px;border-radius:16px;margin:15px 0;box-shadow:0 3px 12px #0001}
+input{width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:16px}
+button{border:0;border-radius:9px;padding:12px 18px;background:#315b9b;color:white;cursor:pointer;margin:4px}
+.word{font-size:21px;font-weight:bold;direction:ltr;text-align:center}
+.small{color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>📚 واژه‌یار</h1>
+<p style="text-align:center">همراه هوشمند یادگیری لغات انگلیسی</p>
+
+<section class="card">
+<h3>افزودن واژه جدید</h3>
+<input id="english" placeholder="English word">
+<input id="meaning" placeholder="معنی فارسی">
+<input id="pronunciation" placeholder="تلفظ">
+<input id="example" placeholder="مثال انگلیسی">
+<button onclick="addWord()">ثبت واژه</button>
+</section>
+
+<section class="card">
+<h3>مرور لغات</h3>
+<div id="review">هنوز واژه‌ای برای مرور ثبت نشده.</div>
+</section>
+
+<section class="card">
+<h3>فهرست واژگان</h3>
+<div id="list"></div>
+</section>
+</main>
+
+<script>
+let words=JSON.parse(localStorage.getItem("vajeyar")||"[]");
+function save(){
+localStorage.setItem("vajeyar",JSON.stringify(words));
+render();
+}
+function addWord(){
+let english=document.getElementById("english").value.trim();
+let meaning=document.getElementById("meaning").value.trim();
+if(!english||!meaning){alert("لغت و معنی را وارد کن");return;}
+words.push({
+english,meaning,
+pronunciation:document.getElementById("pronunciation").value,
+example:document.getElementById("example").value,
+box:1,
+next:Date.now()
+});
+["english","meaning","pronunciation","example"].forEach(id=>document.getElementById(id).value="");
+save();
+}
+function review(){
+let w=words.find(x=>x.next<=Date.now());
+let r=document.getElementById("review");
+if(!w){r.innerHTML="🎉 فعلاً واژه موعددار نداری.";return;}
+r.innerHTML=`<div class="word">${w.english}</div>
+<p id="answer" style="display:none">معنی: ${w.meaning}<br>تلفظ: ${w.pronunciation}<br>مثال: ${w.example}</p>
+<button onclick="document.getElementById('answer').style.display='block'">نمایش پاسخ</button>
+<button onclick="grade('${w.english.replace(/'/g,"\\'")}',true)">بلد بودم</button>
+<button onclick="grade('${w.english.replace(/'/g,"\\'")}',false)">نیاز به مرور</button>`;
+}
+function grade(word,known){
+let w=words.find(x=>x.english===word);
+if(!w)return;
+if(known){
+w.box=Math.min(5,w.box+1);
+}else{w.box=1;}
+let days=[0,1,2,4,7,14];
+w.next=Date.now()+days[w.box]*86400000;
+save();
+review();
+}
+function render(){
+document.getElementById("list").innerHTML=words.map((w,i)=>
+`<p><b>${w.english}</b> — ${w.meaning}
+<button onclick="removeWord(${i})">حذف</button></p>`
+).join("");
+review();
+}
+function removeWord(i){words.splice(i,1);save();}
+render();
+</script>
+</body>
+</html>
