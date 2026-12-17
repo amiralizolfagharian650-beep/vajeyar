@@ -3,93 +3,146 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>واژه‌یار | جعبه لایتنر</title>
 <style>
-body{font-family:Tahoma,sans-serif;background:#f3f5fa;margin:0;padding:20px;color:#243047}
-main{max-width:650px;margin:auto}
-h1{text-align:center;color:#315b9b}
-.card{background:white;padding:20px;border-radius:16px;margin:15px 0;box-shadow:0 3px 12px #0001}
-input{width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:16px}
-button{border:0;border-radius:9px;padding:12px 18px;background:#315b9b;color:white;cursor:pointer;margin:4px}
-.word{font-size:21px;font-weight:bold;direction:ltr;text-align:center}
-.small{color:#777;font-size:13px}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5fb;color:#25304a;font-family:Tahoma,Arial,sans-serif}
+header{background:#344b80;color:white;padding:25px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:0;color:#e1e8ff;font-size:13px}
+main{max-width:850px;margin:22px auto;padding:0 14px}
+.card{background:white;border-radius:15px;padding:19px;margin-bottom:17px;box-shadow:0 3px 14px #18264a0c}
+h2{font-size:17px;margin:0 0 16px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #dce1ed;border-radius:9px;font:14px Tahoma;background:#fff}
+textarea{resize:vertical;min-height:65px}
+button{border:0;border-radius:9px;padding:11px 15px;font:14px Tahoma;cursor:pointer;background:#405b9a;color:white}
+button:hover{opacity:.9}
+button.secondary{background:#e9edf7;color:#344b80}
+button.danger{background:#fae9e9;color:#b33b3b}
+button.success{background:#e4f5eb;color:#237548}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#f0f3fb;border-radius:11px;padding:13px;text-align:center}
+.stat strong{display:block;font-size:23px;color:#344b80;margin-bottom:5px}
+.stat span{font-size:12px;color:#66718b}
+.word{border:1px solid #e8ebf2;border-radius:11px;padding:13px;margin:10px 0}
+.word h3{margin:0 0 7px;direction:ltr;text-align:right}
+.word p{font-size:13px;line-height:1.8;margin:5px 0;color:#59647a}
+.tag{display:inline-block;background:#edf0fa;color:#405b9a;border-radius:20px;padding:5px 9px;font-size:11px;margin:4px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.review-word{font-size:27px;text-align:center;direction:ltr;margin:22px 0}
+.hidden{display:none}
+.muted{color:#78839b;font-size:12px}
+footer{text-align:center;padding:20px;color:#8a93a8;font-size:12px}
+@media(max-width:500px){.stats{gap:6px}.stat{padding:10px 4px}.stat strong{font-size:19px}}
 </style>
 </head>
 <body>
-<main>
+<header>
 <h1>📚 واژه‌یار</h1>
-<p style="text-align:center">همراه هوشمند یادگیری لغات انگلیسی</p>
+<p>همراه هوشمند یادگیری و مرور لغات</p>
+</header>
+<main>
+<section class="card">
+<h2>📊 وضعیت یادگیری</h2>
+<div class="stats">
+<div class="stat"><strong id="total">۰</strong><span>کل لغات</span></div>
+<div class="stat"><strong id="due">۰</strong><span>آماده مرور</span></div>
+<div class="stat"><strong id="learned">۰</strong><span>جعبه پنجم</span></div>
+</div>
+</section>
 
 <section class="card">
-<h3>افزودن واژه جدید</h3>
-<input id="english" placeholder="English word">
+<h2>➕ افزودن واژه جدید</h2>
+<input id="english" placeholder="کلمه انگلیسی">
 <input id="meaning" placeholder="معنی فارسی">
-<input id="pronunciation" placeholder="تلفظ">
-<input id="example" placeholder="مثال انگلیسی">
-<button onclick="addWord()">ثبت واژه</button>
+<input id="pronunciation" placeholder="تلفظ فارسی">
+<textarea id="example" placeholder="مثال یا جمله انگلیسی"></textarea>
+<select id="category">
+<option value="عمومی">لغات عمومی</option>
+<option value="زیست‌شناسی">زیست‌شناسی</option>
+<option value="سلولی و مولکولی">سلولی و مولکولی</option>
+</select>
+<button onclick="addWord()">ذخیره واژه</button>
+<p class="muted">لغات در مرورگر همین دستگاه ذخیره می‌شوند.</p>
 </section>
 
 <section class="card">
-<h3>مرور لغات</h3>
-<div id="review">هنوز واژه‌ای برای مرور ثبت نشده.</div>
+<h2>🧠 مرور روزانه</h2>
+<div id="reviewArea">
+<p class="muted">برای شروع مرور، دکمه زیر را بزن.</p>
+<button onclick="startReview()">شروع مرور</button>
+</div>
 </section>
 
 <section class="card">
-<h3>فهرست واژگان</h3>
-<div id="list"></div>
+<h2>📖 جعبه‌های لایتنر</h2>
+<div id="boxes"></div>
+</section>
+
+<section class="card">
+<h2>🔎 فهرست واژه‌ها</h2>
+<select id="filter" onchange="render()">
+<option value="همه">همه دسته‌ها</option>
+<option value="عمومی">عمومی</option>
+<option value="زیست‌شناسی">زیست‌شناسی</option>
+<option value="سلولی و مولکولی">سلولی و مولکولی</option>
+</select>
+<div id="wordList"></div>
 </section>
 </main>
+<footer>واژه‌یار | هر روز یک قدم به جلو 🌱</footer>
 
 <script>
-let words=JSON.parse(localStorage.getItem("vajeyar")||"[]");
-function save(){
-localStorage.setItem("vajeyar",JSON.stringify(words));
-render();
-}
+let words=JSON.parse(localStorage.getItem("vajeyar_words")||"[]");
+let current=null;
+function save(){localStorage.setItem("vajeyar_words",JSON.stringify(words));render();}
 function addWord(){
-let english=document.getElementById("english").value.trim();
-let meaning=document.getElementById("meaning").value.trim();
-if(!english||!meaning){alert("لغت و معنی را وارد کن");return;}
-words.push({
-english,meaning,
-pronunciation:document.getElementById("pronunciation").value,
-example:document.getElementById("example").value,
-box:1,
-next:Date.now()
-});
-["english","meaning","pronunciation","example"].forEach(id=>document.getElementById(id).value="");
-save();
+let en=document.getElementById("english").value.trim();
+let fa=document.getElementById("meaning").value.trim();
+if(!en||!fa){alert("لطفاً کلمه و معنی را وارد کن.");return;}
+words.push({id:Date.now(),en,fa,pron:document.getElementById("pronunciation").value.trim(),example:document.getElementById("example").value.trim(),category:document.getElementById("category").value,box:1,next:Date.now()});
+["english","meaning","pronunciation","example"].forEach(x=>document.getElementById(x).value="");
+save();alert("واژه با موفقیت ذخیره شد!");
 }
-function review(){
-let w=words.find(x=>x.next<=Date.now());
-let r=document.getElementById("review");
-if(!w){r.innerHTML="🎉 فعلاً واژه موعددار نداری.";return;}
-r.innerHTML=`<div class="word">${w.english}</div>
-<p id="answer" style="display:none">معنی: ${w.meaning}<br>تلفظ: ${w.pronunciation}<br>مثال: ${w.example}</p>
-<button onclick="document.getElementById('answer').style.display='block'">نمایش پاسخ</button>
-<button onclick="grade('${w.english.replace(/'/g,"\\'")}',true)">بلد بودم</button>
-<button onclick="grade('${w.english.replace(/'/g,"\\'")}',false)">نیاز به مرور</button>`;
+function dueWords(){return words.filter(w=>w.next<=Date.now()&&w.box<6);}
+function startReview(){
+let due=dueWords();
+let area=document.getElementById("reviewArea");
+if(!due.length){area.innerHTML='<p>🎉 فعلاً واژه‌ای برای مرور نداری.</p>';return;}
+current=due[0];
+area.innerHTML='<div class="review-word">'+escapeHTML(current.en)+'</div><div style="text-align:center"><button class="secondary" onclick="showMeaning()">نمایش معنی</button><div id="answer" class="hidden"><h3>'+escapeHTML(current.fa)+'</h3><p>'+escapeHTML(current.pron||"")+'</p><p>'+escapeHTML(current.example||"")+'</p><p class="muted">اگر واژه را بلد بودی به مرحله بعد می‌رود.</p><button class="success" onclick="rate(true)">بلد بودم ✓</button> <button class="danger" onclick="rate(false)">نیاز به مرور دارم</button></div></div>';
 }
-function grade(word,known){
-let w=words.find(x=>x.english===word);
-if(!w)return;
-if(known){
-w.box=Math.min(5,w.box+1);
-}else{w.box=1;}
+function showMeaning(){document.getElementById("answer").classList.remove("hidden");}
+function rate(known){
+if(!current)return;
+if(known){current.box=Math.min(5,current.box+1);}
+else{current.box=1;}
 let days=[0,1,2,4,7,14];
-w.next=Date.now()+days[w.box]*86400000;
-save();
-review();
+current.next=Date.now()+days[current.box]*86400000;
+save();current=null;startReview();
 }
+function editWord(id){
+let w=words.find(x=>x.id===id);if(!w)return;
+let en=prompt("کلمه انگلیسی:",w.en);if(en===null)return;
+let fa=prompt("معنی فارسی:",w.fa);if(fa===null)return;
+let pron=prompt("تلفظ:",w.pron);if(pron===null)return;
+let example=prompt("مثال:",w.example);if(example===null)return;
+w.en=en.trim();w.fa=fa.trim();w.pron=pron.trim();w.example=example.trim();save();
+}
+function deleteWord(id){
+if(confirm("این واژه حذف شود؟")){words=words.filter(w=>w.id!==id);save();}
+}
+function escapeHTML(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(){
-document.getElementById("list").innerHTML=words.map((w,i)=>
-`<p><b>${w.english}</b> — ${w.meaning}
-<button onclick="removeWord(${i})">حذف</button></p>`
-).join("");
-review();
+document.getElementById("total").textContent=words.length;
+document.getElementById("due").textContent=dueWords().length;
+document.getElementById("learned").textContent=words.filter(w=>w.box===5).length;
+document.getElementById("boxes").innerHTML=[1,2,3,4,5].map(n=>'<span class="tag">جعبه '+n+': '+words.filter(w=>w.box===n).length+' واژه</span>').join(" ");
+let filter=document.getElementById("filter").value;
+let list=words.filter(w=>filter==="همه"||w.category===filter);
+document.getElementById("wordList").innerHTML=list.length?list.map(w=>'<div class="word"><h3>'+escapeHTML(w.en)+'</h3><p>معنی: '+escapeHTML(w.fa)+'</p><p>تلفظ: '+escapeHTML(w.pron)+'</p><p>مثال: '+escapeHTML(w.example)+'</p><span class="tag">'+escapeHTML(w.category)+'</span> <span class="tag">جعبه '+w.box+'</span><div class="actions"><button class="secondary" onclick="editWord('+w.id+')">ویرایش</button><button class="danger" onclick="deleteWord('+w.id+')">حذف</button></div></div>').join(""):'<p class="muted">هنوز واژه‌ای ثبت نشده است.</p>';
 }
-function removeWord(i){words.splice(i,1);save();}
 render();
 </script>
 </body>
