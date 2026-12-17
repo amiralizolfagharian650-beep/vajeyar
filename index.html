@@ -4,144 +4,320 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>واژه‌یار | جعبه لایتنر</title>
+<title>واژه‌یار | دفتر لغات من</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5fb;color:#25304a;font-family:Tahoma,Arial,sans-serif}
-header{background:#344b80;color:white;padding:25px 18px;text-align:center}
-header h1{margin:0 0 8px;font-size:27px}
-header p{margin:0;color:#e1e8ff;font-size:13px}
-main{max-width:850px;margin:22px auto;padding:0 14px}
-.card{background:white;border-radius:15px;padding:19px;margin-bottom:17px;box-shadow:0 3px 14px #18264a0c}
-h2{font-size:17px;margin:0 0 16px}
-input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #dce1ed;border-radius:9px;font:14px Tahoma;background:#fff}
-textarea{resize:vertical;min-height:65px}
-button{border:0;border-radius:9px;padding:11px 15px;font:14px Tahoma;cursor:pointer;background:#405b9a;color:white}
-button:hover{opacity:.9}
-button.secondary{background:#e9edf7;color:#344b80}
-button.danger{background:#fae9e9;color:#b33b3b}
-button.success{background:#e4f5eb;color:#237548}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#f0f3fb;border-radius:11px;padding:13px;text-align:center}
-.stat strong{display:block;font-size:23px;color:#344b80;margin-bottom:5px}
-.stat span{font-size:12px;color:#66718b}
-.word{border:1px solid #e8ebf2;border-radius:11px;padding:13px;margin:10px 0}
-.word h3{margin:0 0 7px;direction:ltr;text-align:right}
-.word p{font-size:13px;line-height:1.8;margin:5px 0;color:#59647a}
-.tag{display:inline-block;background:#edf0fa;color:#405b9a;border-radius:20px;padding:5px 9px;font-size:11px;margin:4px 0}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.review-word{font-size:27px;text-align:center;direction:ltr;margin:22px 0}
-.hidden{display:none}
-.muted{color:#78839b;font-size:12px}
-footer{text-align:center;padding:20px;color:#8a93a8;font-size:12px}
-@media(max-width:500px){.stats{gap:6px}.stat{padding:10px 4px}.stat strong{font-size:19px}}
+body{margin:0;background:#f2f5fa;color:#1d2939;font-family:Tahoma,Arial,sans-serif}
+header{background:#17365d;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;color:#d9e6f5;font-size:13px}
+main{max-width:850px;margin:20px auto;padding:0 13px}
+.panel{background:white;border-radius:15px;padding:17px;margin-bottom:15px;box-shadow:0 3px 12px #172b4d12}
+h2{font-size:18px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 10px}
+input,select,button{font-family:inherit;font-size:14px}
+input,select{width:100%;padding:12px;border:1px solid #d5dce7;border-radius:9px;margin:6px 0 12px;background:white}
+button{border:0;border-radius:9px;padding:11px 15px;cursor:pointer;background:#1d5c99;color:white;margin:3px}
+button.secondary{background:#e8eef6;color:#234}
+button.danger{background:#b83232}
+button.success{background:#16834b}
+button:disabled{opacity:.45;cursor:not-allowed}
+label{font-size:13px;color:#475467}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.book,.word{border:1px solid #e2e8f0;border-radius:11px;padding:13px;margin:9px 0}
+.book strong,.word strong{font-size:15px}
+.muted{color:#667085;font-size:12px;line-height:1.8}
+.tag{display:inline-block;background:#e9f1fb;color:#174777;border-radius:20px;padding:4px 9px;font-size:11px;margin:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat{background:#f3f6fa;padding:12px 5px;border-radius:10px}
+.stat b{display:block;font-size:21px;color:#174777}
+.hidden{display:none!important}
+#question{font-size:20px;line-height:2;margin:18px 0;text-align:center}
+#answer{background:#f3f6fa;padding:14px;border-radius:10px;line-height:2;margin:12px 0}
+footer{text-align:center;color:#778;margin:25px;font-size:11px}
 </style>
 </head>
 <body>
 <header>
-<h1>📚 واژه‌یار</h1>
-<p>همراه هوشمند یادگیری و مرور لغات</p>
+<h1>📘 واژه‌یار</h1>
+<p>دفتر لغات هوشمند با مرور فاصله‌دار لایتنر</p>
 </header>
 <main>
-<section class="card">
-<h2>📊 وضعیت یادگیری</h2>
+<section class="panel">
+<h2>📊 وضعیت کلی</h2>
 <div class="stats">
-<div class="stat"><strong id="total">۰</strong><span>کل لغات</span></div>
-<div class="stat"><strong id="due">۰</strong><span>آماده مرور</span></div>
-<div class="stat"><strong id="learned">۰</strong><span>جعبه پنجم</span></div>
+<div class="stat"><b id="bookCount">۰</b><span class="muted">دفترها</span></div>
+<div class="stat"><b id="wordCount">۰</b><span class="muted">کل لغات</span></div>
+<div class="stat"><b id="dueCount">۰</b><span class="muted">لغات سررسیدشده</span></div>
 </div>
 </section>
 
-<section class="card">
-<h2>➕ افزودن واژه جدید</h2>
-<input id="english" placeholder="کلمه انگلیسی">
-<input id="meaning" placeholder="معنی فارسی">
-<input id="pronunciation" placeholder="تلفظ فارسی">
-<textarea id="example" placeholder="مثال یا جمله انگلیسی"></textarea>
-<select id="category">
-<option value="عمومی">لغات عمومی</option>
-<option value="زیست‌شناسی">زیست‌شناسی</option>
-<option value="سلولی و مولکولی">سلولی و مولکولی</option>
-</select>
-<button onclick="addWord()">ذخیره واژه</button>
-<p class="muted">لغات در مرورگر همین دستگاه ذخیره می‌شوند.</p>
-</section>
-
-<section class="card">
-<h2>🧠 مرور روزانه</h2>
-<div id="reviewArea">
-<p class="muted">برای شروع مرور، دکمه زیر را بزن.</p>
-<button onclick="startReview()">شروع مرور</button>
+<section class="panel">
+<h2>📚 دفترهای من</h2>
+<div class="row">
+<input id="bookName" placeholder="نام دفتر جدید؛ مثلاً زیست روز اول">
+<button onclick="addBook()">ساخت دفتر</button>
 </div>
+<div id="books"></div>
 </section>
 
-<section class="card">
-<h2>📖 جعبه‌های لایتنر</h2>
-<div id="boxes"></div>
-</section>
-
-<section class="card">
-<h2>🔎 فهرست واژه‌ها</h2>
-<select id="filter" onchange="render()">
-<option value="همه">همه دسته‌ها</option>
-<option value="عمومی">عمومی</option>
-<option value="زیست‌شناسی">زیست‌شناسی</option>
-<option value="سلولی و مولکولی">سلولی و مولکولی</option>
-</select>
+<section class="panel hidden" id="bookPanel">
+<h2 id="selectedTitle">دفتر لغات</h2>
+<div class="row">
+<button class="secondary" onclick="renameBook()">ویرایش نام دفتر</button>
+<button class="danger" onclick="deleteBook()">حذف دفتر</button>
+</div>
+<div class="stats">
+<div class="stat"><b id="thisWords">۰</b><span class="muted">تعداد لغات</span></div>
+<div class="stat"><b id="thisDue">۰</b><span class="muted">موعد مرور</span></div>
+<div class="stat"><b id="thisDone">۰</b><span class="muted">مرحله پنجم</span></div>
+</div>
+<hr style="border:0;border-top:1px solid #eee;margin:17px 0">
+<h3>➕ افزودن لغت</h3>
+<label>معنی فارسی</label>
+<input id="fa" placeholder="مثلاً هسته">
+<label>کلمه انگلیسی (فعلاً می‌توانی خالی بگذاری)</label>
+<input id="en" placeholder="English word">
+<label>تلفظ</label>
+<input id="pron" placeholder="تلفظ فارسی یا آوانویسی">
+<label>مثال انگلیسی</label>
+<input id="example" placeholder="Example sentence">
+<button onclick="addWord()">افزودن به دفتر</button>
+<p class="muted">فعلاً می‌توانی فقط معنی فارسی را ثبت کنی. اطلاعات انگلیسی را بعداً ویرایش یا تکمیل می‌کنیم.</p>
+<hr style="border:0;border-top:1px solid #eee;margin:17px 0">
+<h3>📝 لغات این دفتر</h3>
 <div id="wordList"></div>
 </section>
+
+<section class="panel hidden" id="reviewPanel">
+<h2>🧠 مرور دفتر</h2>
+<p class="muted" id="reviewInfo"></p>
+<label>نوع تمرین</label>
+<select id="mode">
+<option value="meaning">معنی: انگلیسی ← فارسی</option>
+<option value="spelling">املا: فارسی ← انگلیسی</option>
+<option value="pronunciation">تلفظ کلمه</option>
+</select>
+<div id="question"></div>
+<div id="answer" class="hidden"></div>
+<div class="row">
+<button id="showBtn" onclick="showAnswer()">نمایش پاسخ</button>
+</div>
+<div id="rating" class="hidden">
+<p class="muted">پاسخت درست بود؟</p>
+<button class="success" onclick="rateWord(true)">بلد بودم ✓</button>
+<button class="danger" onclick="rateWord(false)">نیاز به تمرین دارم ×</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>💾 پشتیبان اطلاعات</h2>
+<p class="muted">اطلاعات فعلاً در همین مرورگر ذخیره می‌شود. برای انتقال بین گوشی و لپ‌تاپ از خروجی پشتیبان استفاده کن. همگام‌سازی ابری را در مرحله بعد اضافه می‌کنیم.</p>
+<div class="row">
+<button onclick="exportData()">دریافت فایل پشتیبان</button>
+<button class="secondary" onclick="document.getElementById('importFile').click()">بازیابی پشتیبان</button>
+<input id="importFile" type="file" accept=".json" class="hidden" onchange="importData(event)">
+</div>
+</section>
 </main>
-<footer>واژه‌یار | هر روز یک قدم به جلو 🌱</footer>
+<footer>واژه‌یار | نسخه آزمایشی ۲</footer>
 
 <script>
-let words=JSON.parse(localStorage.getItem("vajeyar_words")||"[]");
-let current=null;
-function save(){localStorage.setItem("vajeyar_words",JSON.stringify(words));render();}
+const KEY="vajeyar_v2_data";
+let data=JSON.parse(localStorage.getItem(KEY)||'{"books":[]}');
+let activeBook=null, queue=[], current=null;
+
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function today(){let d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function dateAfter(days){return today()+days*86400000}
+function faNum(n){return Number(n).toLocaleString("fa-IR")}
+function getBook(){return data.books.find(b=>b.id===activeBook)}
+function addBook(){
+ let name=document.getElementById("bookName").value.trim();
+ if(!name)return alert("نام دفتر را وارد کن.");
+ data.books.push({id:Date.now().toString(),name,words:[]});
+ document.getElementById("bookName").value="";
+ save();
+}
+function openBook(id){
+ activeBook=id;
+ document.getElementById("bookPanel").classList.remove("hidden");
+ document.getElementById("reviewPanel").classList.remove("hidden");
+ render();
+}
+function renameBook(){
+ let b=getBook();if(!b)return;
+ let n=prompt("نام جدید دفتر:",b.name);
+ if(n&&n.trim()){b.name=n.trim();save()}
+}
+function deleteBook(){
+ let b=getBook();if(!b)return;
+ if(confirm("تمام لغات این دفتر هم حذف شوند؟")){
+ data.books=data.books.filter(x=>x.id!==activeBook);
+ activeBook=null;
+ document.getElementById("bookPanel").classList.add("hidden");
+ document.getElementById("reviewPanel").classList.add("hidden");
+ save();
+ }
+}
 function addWord(){
-let en=document.getElementById("english").value.trim();
-let fa=document.getElementById("meaning").value.trim();
-if(!en||!fa){alert("لطفاً کلمه و معنی را وارد کن.");return;}
-words.push({id:Date.now(),en,fa,pron:document.getElementById("pronunciation").value.trim(),example:document.getElementById("example").value.trim(),category:document.getElementById("category").value,box:1,next:Date.now()});
-["english","meaning","pronunciation","example"].forEach(x=>document.getElementById(x).value="");
-save();alert("واژه با موفقیت ذخیره شد!");
-}
-function dueWords(){return words.filter(w=>w.next<=Date.now()&&w.box<6);}
-function startReview(){
-let due=dueWords();
-let area=document.getElementById("reviewArea");
-if(!due.length){area.innerHTML='<p>🎉 فعلاً واژه‌ای برای مرور نداری.</p>';return;}
-current=due[0];
-area.innerHTML='<div class="review-word">'+escapeHTML(current.en)+'</div><div style="text-align:center"><button class="secondary" onclick="showMeaning()">نمایش معنی</button><div id="answer" class="hidden"><h3>'+escapeHTML(current.fa)+'</h3><p>'+escapeHTML(current.pron||"")+'</p><p>'+escapeHTML(current.example||"")+'</p><p class="muted">اگر واژه را بلد بودی به مرحله بعد می‌رود.</p><button class="success" onclick="rate(true)">بلد بودم ✓</button> <button class="danger" onclick="rate(false)">نیاز به مرور دارم</button></div></div>';
-}
-function showMeaning(){document.getElementById("answer").classList.remove("hidden");}
-function rate(known){
-if(!current)return;
-if(known){current.box=Math.min(5,current.box+1);}
-else{current.box=1;}
-let days=[0,1,2,4,7,14];
-current.next=Date.now()+days[current.box]*86400000;
-save();current=null;startReview();
+ let fa=document.getElementById("fa").value.trim();
+ if(!fa)return alert("معنی فارسی را وارد کن.");
+ let b=getBook();if(!b)return;
+ b.words.push({
+ id:Date.now().toString()+Math.random(),
+ fa,
+ en:document.getElementById("en").value.trim(),
+ pron:document.getElementById("pron").value.trim(),
+ example:document.getElementById("example").value.trim(),
+ box:1,
+ due:today(),
+ reviews:0
+ });
+ ["fa","en","pron","example"].forEach(id=>document.getElementById(id).value="");
+ save();
 }
 function editWord(id){
-let w=words.find(x=>x.id===id);if(!w)return;
-let en=prompt("کلمه انگلیسی:",w.en);if(en===null)return;
-let fa=prompt("معنی فارسی:",w.fa);if(fa===null)return;
-let pron=prompt("تلفظ:",w.pron);if(pron===null)return;
-let example=prompt("مثال:",w.example);if(example===null)return;
-w.en=en.trim();w.fa=fa.trim();w.pron=pron.trim();w.example=example.trim();save();
+ let b=getBook(),w=b.words.find(x=>x.id===id);if(!w)return;
+ let fa=prompt("معنی فارسی:",w.fa);if(fa===null)return;
+ let en=prompt("کلمه انگلیسی:",w.en);if(en===null)return;
+ let pron=prompt("تلفظ:",w.pron);if(pron===null)return;
+ let ex=prompt("مثال:",w.example);if(ex===null)return;
+ w.fa=fa.trim();w.en=en.trim();w.pron=pron.trim();w.example=ex.trim();
+ save();
 }
 function deleteWord(id){
-if(confirm("این واژه حذف شود؟")){words=words.filter(w=>w.id!==id);save();}
+ if(!confirm("این لغت حذف شود؟"))return;
+ let b=getBook();b.words=b.words.filter(w=>w.id!==id);save();
 }
-function escapeHTML(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dueWords(b){return b.words.filter(w=>w.due<=today())}
+function startReview(){
+ let b=getBook();if(!b)return;
+ queue=dueWords(b).filter(w=>hasField(w,document.getElementById("mode").value));
+ if(!queue.length){alert("لغت آماده مرور با اطلاعات کافی در این بخش وجود ندارد.");return}
+ nextQuestion();
+}
+function hasField(w,mode){
+ if(mode==="meaning")return !!w.en;
+ if(mode==="spelling")return !!w.en;
+ if(mode==="pronunciation")return !!(w.en&&w.pron);
+ return false;
+}
+function nextQuestion(){
+ if(!queue.length){
+ current=null;
+ document.getElementById("question").textContent="🎉 مرور این بخش تمام شد!";
+ document.getElementById("answer").classList.add("hidden");
+ document.getElementById("showBtn").classList.add("hidden");
+ document.getElementById("rating").classList.add("hidden");
+ return;
+ }
+ current=queue.shift();
+ let mode=document.getElementById("mode").value;
+ document.getElementById("question").textContent=
+ mode==="meaning"?"معنی این کلمه چیست؟\n"+current.en:
+ mode==="spelling"?"املای انگلیسی این واژه فارسی چیست؟\n"+current.fa:
+ "تلفظ این کلمه چیست؟\n"+current.en;
+ document.getElementById("answer").classList.add("hidden");
+ document.getElementById("answer").textContent=
+ "انگلیسی: "+current.en+"\nمعنی: "+current.fa+
+ "\nتلفظ: "+(current.pron||"ثبت نشده")+
+ "\nمثال: "+(current.example||"ثبت نشده");
+ document.getElementById("showBtn").classList.remove("hidden");
+ document.getElementById("rating").classList.add("hidden");
+}
+function showAnswer(){
+ document.getElementById("answer").classList.remove("hidden");
+ document.getElementById("rating").classList.remove("hidden");
+ document.getElementById("showBtn").classList.add("hidden");
+}
+function rateWord(correct){
+ if(!current)return;
+ if(correct){
+ current.box=Math.min(5,current.box+1);
+ current.reviews++;
+ const intervals=[0,1,2,4,7,14];
+ current.due=dateAfter(intervals[current.box]);
+ }else{
+ current.box=1;
+ current.due=dateAfter(1);
+ }
+ save();
+ nextQuestion();
+}
+function startFromButton(){
+ startReview();
+}
 function render(){
-document.getElementById("total").textContent=words.length;
-document.getElementById("due").textContent=dueWords().length;
-document.getElementById("learned").textContent=words.filter(w=>w.box===5).length;
-document.getElementById("boxes").innerHTML=[1,2,3,4,5].map(n=>'<span class="tag">جعبه '+n+': '+words.filter(w=>w.box===n).length+' واژه</span>').join(" ");
-let filter=document.getElementById("filter").value;
-let list=words.filter(w=>filter==="همه"||w.category===filter);
-document.getElementById("wordList").innerHTML=list.length?list.map(w=>'<div class="word"><h3>'+escapeHTML(w.en)+'</h3><p>معنی: '+escapeHTML(w.fa)+'</p><p>تلفظ: '+escapeHTML(w.pron)+'</p><p>مثال: '+escapeHTML(w.example)+'</p><span class="tag">'+escapeHTML(w.category)+'</span> <span class="tag">جعبه '+w.box+'</span><div class="actions"><button class="secondary" onclick="editWord('+w.id+')">ویرایش</button><button class="danger" onclick="deleteWord('+w.id+')">حذف</button></div></div>').join(""):'<p class="muted">هنوز واژه‌ای ثبت نشده است.</p>';
+ document.getElementById("bookCount").textContent=faNum(data.books.length);
+ let all=data.books.flatMap(b=>b.words);
+ document.getElementById("wordCount").textContent=faNum(all.length);
+ document.getElementById("dueCount").textContent=faNum(all.filter(w=>w.due<=today()).length);
+ document.getElementById("books").innerHTML="";
+ data.books.forEach(b=>{
+  let due=dueWords(b).length;
+  let div=document.createElement("div");div.className="book";
+  div.innerHTML=`<strong>${escapeHtml(b.name)}</strong>
+  <p class="muted">${faNum(b.words.length)} لغت · ${faNum(due)} لغت موعد مرور</p>
+  <button onclick="openBook('${b.id}')">ورود به دفتر</button>`;
+  document.getElementById("books").appendChild(div);
+ });
+ let b=getBook();if(!b)return;
+ document.getElementById("selectedTitle").textContent="📖 "+b.name;
+ document.getElementById("thisWords").textContent=faNum(b.words.length);
+ document.getElementById("thisDue").textContent=faNum(dueWords(b).length);
+ document.getElementById("thisDone").textContent=faNum(b.words.filter(w=>w.box===5).length);
+ let list=document.getElementById("wordList");list.innerHTML="";
+ b.words.forEach(w=>{
+  let div=document.createElement("div");div.className="word";
+  div.innerHTML=`<strong>${escapeHtml(w.fa)}</strong>
+  <p class="muted">English: ${escapeHtml(w.en||"هنوز ثبت نشده")}<br>
+  تلفظ: ${escapeHtml(w.pron||"هنوز ثبت نشده")}<br>
+  جعبه ${faNum(w.box)} · موعد: ${new Date(w.due).toLocaleDateString("fa-IR")}</p>
+  <button class="secondary" onclick="editWord('${w.id}')">ویرایش</button>
+  <button class="danger" onclick="deleteWord('${w.id}')">حذف</button>`;
+  list.appendChild(div);
+ });
+ document.getElementById("reviewInfo").textContent=
+ `${b.name} · ${faNum(dueWords(b).length)} لغت سررسیدشده`;
+ document.getElementById("question").textContent="برای شروع مرور، نوع تمرین را انتخاب کن.";
+ document.getElementById("answer").classList.add("hidden");
+ document.getElementById("showBtn").classList.remove("hidden");
+ document.getElementById("rating").classList.add("hidden");
+}
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+document.getElementById("mode").addEventListener("change",()=>{
+ document.getElementById("question").textContent="نوع تمرین تغییر کرد. برای شروع مرور دفتر آماده‌ای؟";
+ document.getElementById("answer").classList.add("hidden");
+ document.getElementById("rating").classList.add("hidden");
+ document.getElementById("showBtn").classList.remove("hidden");
+});
+document.getElementById("reviewPanel").insertAdjacentHTML("beforeend",
+'<button class="success" onclick="startFromButton()">شروع مرور این دفتر</button>');
+function exportData(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="vajeyar-backup.json";a.click();URL.revokeObjectURL(a.href);
+}
+function importData(e){
+ let file=e.target.files[0];if(!file)return;
+ let reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   let incoming=JSON.parse(reader.result);
+   if(!Array.isArray(incoming.books))throw new Error();
+   if(confirm("اطلاعات فعلی با این پشتیبان جایگزین شود؟")){
+    data=incoming;activeBook=null;
+    document.getElementById("bookPanel").classList.add("hidden");
+    document.getElementById("reviewPanel").classList.add("hidden");
+    save();
+   }
+  }catch(err){alert("فایل پشتیبان معتبر نیست.")}
+ };
+ reader.readAsText(file);e.target.value="";
 }
 render();
 </script>
