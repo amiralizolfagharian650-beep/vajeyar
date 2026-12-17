@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>واژه‌یار | همراه یادگیری زبان</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#2b3b53;--text:#edf3fb;--muted:#9aabc1;--blue:#5b9cff;--green:#20a464;--red:#d94b58;--yellow:#d9a441}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:#071426;font-weight:700}
+button.secondary{background:#263750;color:var(--text);border:1px solid var(--line)}button.danger{background:#572632;color:#ffdce0}button.good{background:#145a3c;color:#d9ffea}button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;background:#0d1727;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.app{max-width:1100px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand h1{margin:0;font-size:27px}.brand p{margin:6px 0 0;color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}nav button{background:#1a2940;color:var(--text);border:1px solid var(--line)}nav button.active{background:var(--blue);color:#071426}
+.panel{background:rgba(19,30,48,.96);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 12px 30px #0002}
+h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{background:#0e192a;border:1px solid var(--line);padding:15px;border-radius:14px}.stat b{display:block;font-size:25px;margin-bottom:4px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.field{display:grid;gap:7px;margin:10px 0}.word{font-size:28px;font-weight:800;text-align:center;direction:ltr}.answer{direction:ltr;text-align:left}.hidden{display:none!important}.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#243650;color:#cfe1ff;font-size:12px}.goodbox{background:#103d2c;border:1px solid #1b8051;color:#baffd8;padding:12px;border-radius:12px}.badbox{background:#451f29;border:1px solid #a33d4b;color:#ffd0d5;padding:12px;border-radius:12px}.warn{background:#45361c;border:1px solid #806326;color:#ffe7ac;padding:12px;border-radius:12px}
+.list{display:grid;gap:8px}.item{background:#0e192a;border:1px solid var(--line);padding:12px;border-radius:13px}.item strong{direction:ltr;display:inline-block}.progress{height:8px;background:#263750;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:right}audio{width:100%;margin-top:8px}
+@media(max-width:600px){.app{padding:12px}.top{align-items:flex-start}.brand h1{font-size:23px}.panel{padding:14px}nav button{flex:1 1 28%;padding:10px 6px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><h1>واژه‌یار</h1><p>همراه تمرین و مرور زبان انگلیسی</p></div><span class="pill">نسخهٔ بهبودیافتهٔ آزمایشی</span></header>
+<nav id="nav">
+<button class="active" data-page="home">خانه</button><button data-page="notebooks">دفترها</button><button data-page="review">مرور امروز</button><button data-page="report">گزارش</button><button data-page="backup">پشتیبان‌گیری</button>
+</nav>
+<div id="storageWarning" class="warn hidden" style="margin-bottom:14px">اطلاعات قبلی این مرورگر قابل خواندن نیست. برای جلوگیری از حذف ناخواسته، ذخیره و خروجی گرفتن غیرفعال شده است. از فایل پشتیبان معتبر استفاده کن.</div>
+<main>
+<section id="home" class="page">
+<div class="panel"><h2>خوش آمدی!</h2><p class="muted">دفترها و مرورهای امروزت را از اینجا مدیریت کن.</p><div class="grid" id="homeStats"></div></div>
+<div class="panel"><div class="between"><h2>دفترهای من</h2><button onclick="showPage('notebooks')">مدیریت دفترها</button></div><div id="homeBooks" class="list"></div></div>
+<div class="panel"><div class="row"><button onclick="showPage('review')">شروع مرور امروز</button><button class="secondary" onclick="showPage('backup')">نسخه پشتیبان</button></div></div>
+</section>
+<section id="notebooks" class="page hidden">
+<div class="panel"><h2>دفترهای لغات</h2><div class="row"><input id="newBook" placeholder="نام دفتر جدید؛ مثلاً زبان عمومی"><button onclick="addBook()">ساخت دفتر</button></div><div id="bookList" class="list" style="margin-top:14px"></div></div>
+<div class="panel"><h2 id="bookTitle">افزودن واژه</h2><p class="muted small">فقط معنی یا واژه فارسی را وارد کن. سامانه تلاش می‌کند معادل‌های انگلیسی را پیشنهاد دهد؛ قبل از ذخیره باید خودت انتخاب و تأیید کنی.</p>
+<div class="field"><label>دفتر انتخاب‌شده</label><select id="bookSelect"></select></div>
+<div class="field"><label>واژه یا معنی فارسی</label><input id="faInput" placeholder="مثلاً سیب، غشا، هسته"></div>
+<div class="row"><button onclick="lookupPersian()">جست‌وجوی معادل‌ها</button><span id="lookupStatus" class="small"></span></div>
+<div id="candidates" class="list" style="margin-top:12px"></div>
+<div id="confirmArea" class="hidden">
+<div class="field"><label>معادل انگلیسی انتخاب‌شده</label><input id="enChosen" class="answer" dir="ltr"></div>
+<div class="field"><label>معادل‌های دیگر (با ویرگول جدا کن)</label><input id="altsChosen" dir="ltr" placeholder="optional"></div>
+<div class="row"><button onclick="confirmWord()">تأیید و افزودن به دفتر</button><button class="secondary" onclick="cancelCandidate()">انصراف</button></div>
+</div></div>
+<div class="panel"><h2>واژه‌های دفتر</h2><div class="field"><input id="wordSearch" placeholder="جست‌وجو در واژه‌ها..." oninput="renderWords()"></div><div id="wordList" class="list"></div></div>
+</section>
+<section id="review" class="page hidden">
+<div class="panel"><h2>مرور امروز</h2><p class="muted small">مرورها به تفکیک دفتر، جعبه و مهارت نمایش داده می‌شوند.</p><div id="dueGroups" class="list"></div></div>
+<div id="practicePanel" class="panel hidden">
+<div class="between"><span id="practiceMeta" class="pill"></span><span id="practiceCount" class="small"></span></div>
+<div class="word" id="practiceWord"></div><p id="practicePrompt" class="muted" style="text-align:center"></p>
+<div id="practiceInputArea"></div><div id="practiceFeedback"></div>
+<div class="row" style="margin-top:12px"><button id="submitAnswer" onclick="submitPractice()">ثبت پاسخ</button><button id="finishPractice" class="secondary hidden" onclick="finishPractice()">پایان این بخش</button></div>
+</div>
+</section>
+<section id="report" class="page hidden"><div class="panel"><h2>گزارش عملکرد</h2><div id="reportContent"></div></div></section>
+<section id="backup" class="page hidden">
+<div class="panel"><h2>ذخیره و بازیابی اطلاعات</h2><p>اطلاعات به‌صورت خودکار در همین مرورگر ذخیره می‌شود. برای انتقال به دستگاه دیگر، فایل پشتیبان را دانلود و در دستگاه دوم بازیابی کن.</p>
+<div class="row"><button onclick="exportBackup()">دریافت نسخه پشتیبان JSON</button><label class="secondary" style="padding:11px 14px;border-radius:12px;cursor:pointer">بازیابی فایل<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></label></div>
+<p class="warn" style="margin-top:14px">پاک‌کردن داده‌های مرورگر ممکن است اطلاعات محلی را حذف کند. نسخه پشتیبان را در جای امن نگه دار.</p><p class="small" id="backupStatus"></p></div>
+</section>
+</main>
+<footer class="small" style="text-align:center;padding:20px">واژه‌یار — اطلاعات این نسخه روی همین دستگاه ذخیره می‌شود.</footer>
+</div>
+<script>
+const KEY='vajeyar_data_v1';
+const intervals=[1,2,4,7,14,30];
+const defaultData=()=>({version:1,books:[{id:crypto.randomUUID(),name:'زبان عمومی',words:[]}],createdAt:new Date().toISOString()});
+let storageError=null;
+let data=loadData(), selectedBook=data.books[0]?.id, candidateData=null, queue=[], qIndex=0, activePractice=null;
+function normalizeData(d){if(!d||!Array.isArray(d.books))throw Error('invalid backup');d.books.forEach(b=>{if(!b||typeof b!=='object')throw Error('invalid notebook');if(!Array.isArray(b.words))b.words=[];b.words.forEach(w=>{if(!w||typeof w!=='object')throw Error('invalid word');w.tracks=w.tracks||{};['meaning','spelling','pronunciation'].forEach(k=>{w.tracks[k]=Object.assign(makeTrack(),w.tracks[k]||{})});w.tracks.sentence=Object.assign(makeTrack(3),w.tracks.sentence||{});w.history=Array.isArray(w.history)?w.history:[];w.alts=Array.isArray(w.alts)?w.alts:[]})});return d}
+function loadData(){try{let raw=localStorage.getItem(KEY);return normalizeData(raw?JSON.parse(raw):defaultData())}catch(e){storageError=e;return defaultData()}}
+function save(){if(storageError){alert('اطلاعات قبلی مرورگر قابل خواندن نیست. برای جلوگیری از بازنویسی اطلاعات، ذخیره‌سازی متوقف شد. از بخش بازیابی، یک نسخه پشتیبان معتبر وارد کن.');return}try{localStorage.setItem(KEY,JSON.stringify(data));renderAll()}catch(e){alert('ذخیره‌سازی انجام نشد؛ احتمالاً فضای مرورگر کافی نیست. قبل از ادامه از اطلاعاتت نسخه پشتیبان بگیر.')}}
+function today(){let d=new Date();d.setHours(0,0,0,0);return d}
+function dayString(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function dueDate(box){let d=today();d.setDate(d.getDate()+intervals[Math.max(0,box-1)]);return dayString(d)}
+function dueNow(track){return !!track && !!track.due && track.due<=dayString(today())}
+function makeTrack(box=1){return {box,due:box===1?dayString(today()):dueDate(box),lastReviewed:null,correct:0,wrong:0}}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));renderAll()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function addBook(){let name=document.getElementById('newBook').value.trim();if(!name)return;data.books.push({id:crypto.randomUUID(),name,words:[]});document.getElementById('newBook').value='';selectedBook=data.books.at(-1).id;save()}
+function deleteBook(id){let b=data.books.find(x=>x.id===id);if(!b)return;if(!confirm(`دفتر «${b.name}» و تمام واژه‌ها و سوابقش حذف شود؟`))return;data.books=data.books.filter(x=>x.id!==id);selectedBook=data.books[0]?.id||null;save()}
+function selectBook(id){selectedBook=id;renderAll()}
+function renderBooks(){let list=document.getElementById('bookList');list.innerHTML='';data.books.forEach(b=>{let d=document.createElement('div');d.className='item between';d.innerHTML=`<div><b>${esc(b.name)}</b><div class="small">${b.words.length} واژه</div></div><div class="row"><button class="secondary" onclick="selectBook('${b.id}')">انتخاب</button><button class="danger" onclick="deleteBook('${b.id}')">حذف</button></div>`;list.append(d)});let s=document.getElementById('bookSelect');s.innerHTML=data.books.map(b=>`<option value="${b.id}" ${b.id===selectedBook?'selected':''}>${esc(b.name)}</option>`).join('');s.onchange=()=>{selectedBook=s.value;renderWords()}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function normText(s){return String(s||'').trim().toLocaleLowerCase('fa').replace(/[\u200c\s]+/g,' ')}
+function getUsAudio(entry){
+ const list=Array.isArray(entry?.phonetics)?entry.phonetics:[];
+ return list.filter(p=>(String(p.variant||p.accent||'').toLowerCase()==='us')&&(p.audio_url||p.audio)).map(p=>({variant:'us',text:p.ipa||p.text||'American English',ipa:p.ipa||'',audio:p.audio_url||p.audio}));
+}
+async function lookupPersian(){
+ const fa=document.getElementById('faInput').value.trim();
+ if(!fa){alert('اول معنی فارسی را وارد کن.');return}
+ const status=document.getElementById('lookupStatus'),box=document.getElementById('candidates');
+ status.textContent='در حال جست‌وجوی فارسی در Openjam...';box.innerHTML='';document.getElementById('confirmArea').classList.add('hidden');
+ candidateData={fa,items:[],definition:'',phonetics:[],source:'Openjam'};
+ try{
+  const url='https://openjam.amirj4m.com/v1/search?q='+encodeURIComponent(fa)+'&from=fa&mode=contains&limit=10';
+  const response=await fetch(url,{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw Error('Openjam search HTTP '+response.status);
+  const payload=await response.json();
+  const results=Array.isArray(payload.results)?payload.results:[];
+  const clean=results.map(r=>({english:String(r.english||r.name||'').trim(),matchedMeaning:String(r.matched_meaning||r.meaning||'').trim(),partOfSpeech:String(r.part_of_speech||'').trim(),definition:String(r.definition_en||'').trim(),level:String(r.level||'').trim()})).filter(x=>x.english);
+  const q=normText(fa);
+  clean.sort((a,b)=>Number(normText(b.matchedMeaning)===q)-Number(normText(a.matchedMeaning)===q));
+  candidateData.items=clean;
+  if(!clean.length){status.textContent='برای این واژه نتیجه‌ای در Openjam پیدا نشد.';box.innerHTML='<div class="warn">نتیجه‌ای پیدا نشد. می‌توانی معادل را دستی وارد کنی؛ در این حالت منبع آن تأییدشده محسوب نمی‌شود.</div>';document.getElementById('confirmArea').classList.remove('hidden');document.getElementById('enChosen').value='';return}
+  status.textContent=clean.length+' پیشنهاد از Openjam دریافت شد؛ معادل فارسی هر نتیجه را بررسی کن.';
+  clean.forEach((item)=>{
+   const b=document.createElement('button');b.className='secondary answer';
+   const exact=normText(item.matchedMeaning)===q;
+   b.textContent=item.english+(item.matchedMeaning?' — '+item.matchedMeaning:'')+(exact?' ✓':'');
+   b.onclick=()=>chooseCandidate(item.english,item);
+   box.append(b);
+  });
+ }catch(err){
+  status.textContent='اتصال به جست‌وجوی Openjam برقرار نشد.';
+  box.innerHTML='<div class="warn">جست‌وجوی خودکار فعلاً در دسترس نیست. می‌توانی معادل را دستی وارد کنی؛ اما منبع آن تأییدشده ثبت نمی‌شود.</div>';
+  document.getElementById('confirmArea').classList.remove('hidden');document.getElementById('enChosen').value='';
+ }
+}
+function chooseCandidate(x,item){
+ document.getElementById('enChosen').value=x;
+ document.getElementById('confirmArea').classList.remove('hidden');
+ candidateData.selected=item||null;
+ verifyEnglish(x,item);
+}
+async function verifyEnglish(word,item){
+ const status=document.getElementById('lookupStatus');status.textContent='در حال دریافت معنی و تلفظ آمریکایی از Openjam...';
+ try{
+  const r=await fetch('https://openjam.amirj4m.com/v1/words/'+encodeURIComponent(word),{headers:{'Accept':'application/json'}});
+  if(!r.ok)throw Error('Openjam word HTTP '+r.status);
+  const entry=await r.json();
+  const senses=Array.isArray(entry.senses)?entry.senses:[];
+  const selectedMeaning=normText(item?.matchedMeaning||candidateData.fa);
+  const matchingSense=senses.find(s=>(s.translations||[]).some(t=>String(t.language_code||'').toLowerCase()==='fa'&&normText(t.meaning)===selectedMeaning))||senses.find(s=>(s.translations||[]).some(t=>String(t.language_code||'').toLowerCase()==='fa'))||senses[0];
+  const faTranslations=(matchingSense?.translations||[]).filter(t=>String(t.language_code||'').toLowerCase()==='fa').map(t=>String(t.meaning||'').trim()).filter(Boolean);
+  candidateData.definition=matchingSense?.definition_en||item?.definition||'';
+  candidateData.faMeaning=faTranslations[0]||item?.matchedMeaning||candidateData.fa;
+  candidateData.phonetics=getUsAudio(entry);
+  candidateData.source='Openjam — جست‌وجوی فارسی، معنی و تلفظ آمریکایی';
+  candidateData.openjamLevel=entry.level||item?.level||'';
+  candidateData.partOfSpeech=matchingSense?.part_of_speech||item?.partOfSpeech||'';
+  status.textContent=candidateData.phonetics.length?'اطلاعات واژه و فایل صوتی آمریکایی دریافت شد.':'اطلاعات واژه دریافت شد؛ برای این مدخل صدای آمریکایی در پاسخ موجود نبود.';
+  renderCandidateDetails();
+ }catch(e){
+  candidateData.definition=item?.definition||'';candidateData.phonetics=[];candidateData.source='Openjam — نتیجهٔ جست‌وجو؛ جزئیات واژه دریافت نشد';
+  status.textContent='پیشنهاد پیدا شد، اما جزئیات واژه از Openjam دریافت نشد؛ تلفظ تأیید نشده است.';
+  renderCandidateDetails();
+ }
+}
+function renderCandidateDetails(){
+ const box=document.getElementById('candidates');box.querySelectorAll('.definition-card').forEach(x=>x.remove());
+ const d=candidateData?.definition, audio=(candidateData?.phonetics||[]).filter(p=>p.audio);
+ const el=document.createElement('div');el.className='item definition-card';
+ el.innerHTML=`<b>اطلاعات واژه از Openjam</b>${d?`<p dir="ltr">${esc(d)}</p>`:'<p class="small">تعریف انگلیسی برای این معنی در پاسخ موجود نبود.</p>'}<div class="small">معنی فارسی انتخاب‌شده: ${esc(candidateData.faMeaning||candidateData.fa)}</div>${candidateData.partOfSpeech?`<div class="small">نقش دستوری: ${esc(candidateData.partOfSpeech)}</div>`:''}${candidateData.openjamLevel?`<div class="small">سطح: ${esc(candidateData.openjamLevel)}</div>`:''}<div class="small">منبع: Openjam</div>${audio.length?audio.map(p=>`<div class="small">تلفظ آمریکایی ${p.ipa?'('+esc(p.ipa)+')':''}</div><audio controls src="${esc(p.audio)}"></audio>`).join(''):'<div class="warn">فایل صوتی آمریکایی برای این مدخل دریافت نشد؛ مهارت تلفظ با متن تأیید نمی‌شود.</div>'}`;
+ box.append(el);
+}
+function cancelCandidate(){candidateData=null;document.getElementById('confirmArea').classList.add('hidden')}
+function confirmWord(){
+ let book=data.books.find(x=>x.id===document.getElementById('bookSelect').value);if(!book){alert('ابتدا یک دفتر بساز.');return}
+ let en=document.getElementById('enChosen').value.trim();if(!en){alert('معادل انگلیسی را وارد یا انتخاب کن.');return}
+ let alts=document.getElementById('altsChosen').value.split(',').map(x=>x.trim()).filter(Boolean);
+ let word={id:crypto.randomUUID(),fa:candidateData?.faMeaning||candidateData?.fa||document.getElementById('faInput').value.trim(),en,alts,definition:candidateData?.definition||'',source:candidateData?.source||'ورودی دستی؛ منبع مستقل تأیید نشده',phonetics:candidateData?.phonetics||[],createdAt:new Date().toISOString(),tracks:{meaning:makeTrack(),spelling:makeTrack(),pronunciation:makeTrack(),sentence:makeTrack(3)},history:[]};
+ book.words.push(word);selectedBook=book.id;document.getElementById('faInput').value='';document.getElementById('altsChosen').value='';document.getElementById('enChosen').value='';document.getElementById('confirmArea').classList.add('hidden');document.getElementById('candidates').innerHTML='';document.getElementById('lookupStatus').textContent='واژه به دفتر اضافه شد.';candidateData=null;save()
+}
+function renderWords(){let b=data.books.find(x=>x.id===selectedBook),list=document.getElementById('wordList');if(!list)return;list.innerHTML='';if(!b){list.textContent='دفتر انتخاب نشده است.';return}let q=(document.getElementById('wordSearch')?.value||'').toLowerCase();b.words.filter(w=>(w.fa+' '+w.en).toLowerCase().includes(q)).forEach(w=>{let el=document.createElement('div');el.className='item';el.innerHTML=`<div class="between"><div><strong>${esc(w.en)}</strong><div>${esc(w.fa)}</div><div class="small">${esc(w.definition||'تعریف ثبت نشده')}</div>${w.alts?.length?`<div class="small">معادل‌های دیگر: ${esc(w.alts.join('، '))}</div>`:''}</div><div class="row"><button class="secondary" onclick="editWord('${b.id}','${w.id}')">ویرایش</button><button class="danger" onclick="deleteWord('${b.id}','${w.id}')">حذف</button></div></div><div class="small">معنی: جعبه ${w.tracks.meaning.box} · املا: جعبه ${w.tracks.spelling.box} · تلفظ: جعبه ${w.tracks.pronunciation.box} · جمله‌سازی: جعبه ${w.tracks.sentence.box}</div>${w.phonetics?.map(p=>p.audio?`<audio controls src="${esc(p.audio)}"></audio>`:'').join('')||''}`;list.append(el)})}
+function editWord(bid,wid){
+ let b=data.books.find(x=>x.id===bid),w=b?.words.find(x=>x.id===wid);if(!w)return;
+ let fa=prompt('معنی فارسی:',w.fa);if(fa===null)return;
+ let en=prompt('معادل اصلی انگلیسی:',w.en);if(en===null)return;
+ let alts=prompt('معادل‌های دیگر انگلیسی (با ویرگول):',(w.alts||[]).join(', '));if(alts===null)return;
+ w.fa=fa.trim();w.en=en.trim();w.alts=alts.split(',').map(x=>x.trim()).filter(Boolean);save();
+}
+function deleteWord(bid,wid){if(!confirm('این واژه و سوابق مرورش حذف شود؟'))return;let b=data.books.find(x=>x.id===bid);b.words=b.words.filter(w=>w.id!==wid);save()}
+function allDue(){let out=[];data.books.forEach(b=>b.words.forEach(w=>Object.entries(w.tracks).forEach(([skill,t])=>{if(dueNow(t))out.push({book:b,word:w,skill,box:t.box})})));return out}
+function renderDue(){let due=allDue(),root=document.getElementById('dueGroups');root.innerHTML='';if(!due.length){root.innerHTML='<div class="goodbox">فعلاً مرور سررسیدشده‌ای نداری. آفرین!</div>';return}
+ let groups={};due.forEach(x=>{let k=x.book.id+'|'+x.box;if(!groups[k])groups[k]={book:x.book,box:x.box,items:[]};groups[k].items.push(x)});
+ Object.values(groups).forEach(g=>{let items=g.items,el=document.createElement('div');el.className='item';el.innerHTML=`<h3>${esc(g.book.name)} — جعبه ${g.box}</h3><div class="small">${items.map(x=>esc(x.word.en)+' ('+skillFa(x.skill)+')').join('، ')}</div><button style="margin-top:10px" onclick="startGroup('${g.book.id}',${g.box},'${[...new Set(items.map(x=>x.skill))].join(',')}')">شروع این گروه (${items.length})</button>`;root.append(el)})
+}
+function skillFa(s){return s==='meaning'?'معنی':s==='spelling'?'املا':s==='pronunciation'?'تلفظ / Shadowing':s==='comprehensive'?'آزمون جامع جعبه ۶':'جمله‌سازی'}
+function startGroup(bookId,box,skills){let sk=skills.split(',');let items=allDue().filter(x=>x.book.id===bookId&&x.box===box&&sk.includes(x.skill));if(box===6){let seen=new Set();queue=items.filter(x=>{if(seen.has(x.word.id))return false;seen.add(x.word.id);return true}).map(x=>({...x,skill:'comprehensive'}));}else queue=items;qIndex=0;showPractice()}
+function showPractice(){let p=document.getElementById('practicePanel');if(qIndex>=queue.length){p.classList.add('hidden');renderDue();return}p.classList.remove('hidden');activePractice=queue[qIndex];let {word,skill,box,book}=activePractice;document.getElementById('practiceMeta').textContent=book.name+' · جعبه '+box+' · '+skillFa(skill);document.getElementById('practiceCount').textContent=(qIndex+1)+' از '+queue.length;document.getElementById('practiceWord').textContent=skill==='meaning'?'ترجمه انگلیسی را به یاد بیاور':skill==='spelling'?'املای کلمه را بنویس':skill==='pronunciation'?'Shadowing: گوش کن و چند بار تکرار کن':box===3?'یک جمله ساده بساز':box===4?'در یک کاربرد یا موقعیت متفاوت جمله بساز':box===5?'یک جمله کامل‌تر و چالش‌برانگیز بساز':'آزمون جامع کاربرد واژه';document.getElementById('practicePrompt').textContent=skill==='meaning'?'معنی فارسی این واژه چیست؟':skill==='spelling'?'معادل انگلیسی این معنی را بنویس: '+word.fa:skill==='pronunciation'?'فایل صوتی را گوش کن و با صدای گوینده تکرار کن. بعد خودت ارزیابی کن.':box===3?'با واژهٔ زیر یک جملهٔ ساده و معنادار انگلیسی بنویس.':box===4?'واژه را در موقعیتی متفاوت از جمله‌های معمول به کار ببر.':box===5?'با واژهٔ هدف یک جملهٔ کامل‌تر بنویس؛ می‌توانی از زمان یا ساختار متفاوت استفاده کنی.':'یک جملهٔ دقیق و طبیعی بساز و کاربرد واژه را در آن نشان بده.';
+let area=document.getElementById('practiceInputArea');area.innerHTML='';
+if(skill==='meaning'){area.innerHTML=`<div class="word">${esc(word.en)}</div><input id="userAnswer" placeholder="معنی فارسی را بنویس">`}
+if(skill==='comprehensive'){let aud=(word.phonetics||[]).filter(x=>x.audio).map(x=>`<div class="item"><span class="small">${esc(x.text||'تلفظ')}</span><audio controls src="${esc(x.audio)}"></audio></div>`).join('');let alts=(word.alts||[]).join(', ');area.innerHTML=`<div class="item"><b>۱) معنی</b><p class="small">معنی فارسی «${esc(word.en)}» را بنویس.</p><input id="cMeaning" placeholder="معنی فارسی"></div><div class="item"><b>۲) املا و معادل‌ها</b><p class="small">معادل اصلی و همهٔ معادل‌های دیگر را با ویرگول جدا کن.</p><input id="cSpelling" dir="ltr" placeholder="${esc([word.en,...(word.alts||[])].join(', '))}"></div><div class="item"><b>۳) تلفظ و Shadowing</b>${aud||'<p class="warn">برای این واژه فایل صوتی ثبت نشده؛ نتیجهٔ تلفظ بدون فایل صوتی تغییر نمی‌کند.</p>'}<label><input id="cPronunciation" type="checkbox" style="width:auto" ${aud?'':'disabled'}> فایل صوتی را گوش کردم و چند بار Shadowing انجام دادم.</label></div><div class="item"><b>۴) جمله‌سازی</b><p class="small">یک جملهٔ طبیعی با واژهٔ هدف بنویس (حداقل ۸ کلمه).</p><textarea id="cSentence" rows=3 dir="ltr" placeholder="Write your sentence here..."></textarea><label><input id="cSentenceChecked" type="checkbox" style="width:auto"> معنی و دستور زبان جمله را بررسی کردم.</label></div><p class="small">ارزیابی دستور زبان و انجام Shadowing بر اساس تأیید خودت ثبت می‌شود؛ سایت آن‌ها را به‌صورت خودکار تشخیص نمی‌دهد.</p>`;}
+if(skill==='spelling'){let needsAlts=box>=2&&(word.alts||[]).length>0;area.innerHTML=`<div class="word">${esc(word.fa)}</div><p class="small" style="text-align:center">${needsAlts?'معادل اصلی و همهٔ معادل‌های دیگر را با ویرگول جدا کن.':'املای معادل انگلیسی را بنویس.'}</p><input id="userAnswer" class="answer" dir="ltr" placeholder="${needsAlts?'main, alternative 1, alternative 2':'English spelling'}">`}
+if(skill==='sentence'){let min=box===3?3:box===4?5:8;area.innerHTML=`<div class="word">${esc(word.en)}</div><p class="small" style="text-align:center">حداقل ${min} کلمه؛ خود واژهٔ هدف باید در جمله باشد.</p><textarea id="userSentence" rows=3 dir="ltr" placeholder="Write your sentence here..."></textarea><div class="field"><label><input id="sentenceChecked" type="checkbox" style="width:auto"> جمله را از نظر معنی و دستور زبان بررسی کردم و آن را درست می‌دانم.</label></div><p class="small">بررسی خودکار فقط وجود واژه و تعداد کلمات را می‌سنجد؛ درستی کامل دستور زبان به‌صورت خودکار تأیید نمی‌شود.</p>`}
+if(skill==='pronunciation'){let aud=(word.phonetics||[]).filter(x=>x.audio).map(x=>`<div class="item"><span class="small">${esc(x.text||'تلفظ')}</span><audio controls src="${esc(x.audio)}"></audio></div>`).join('');area.innerHTML=(aud||'<div class="warn">فایل صوتی معتبر برای این واژه در بانک فعلی پیدا نشد؛ این تمرین را نمی‌توان با متن یا IPA جایگزین کرد.</div>')+`<div class="field"><label><input id="shadowDone" type="checkbox" style="width:auto"> فایل صوتی را چند بار گوش کردم و Shadowing را تمرین کردم.</label></div>`}
+document.getElementById('practiceFeedback').innerHTML='';document.getElementById('submitAnswer').classList.toggle('hidden',skill==='pronunciation'&&!(word.phonetics||[]).some(x=>x.audio));document.getElementById('finishPractice').classList.add('hidden')}
+function normalize(s){return String(s||'').trim().toLowerCase().replace(/[.,!?،؛:]/g,'').replace(/\s+/g,' ')} function containsTarget(sentence,target){let t=normalize(target);if(!t)return false;let escaped=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('(^|[^a-z0-9])'+escaped+'([^a-z0-9]|$)','i').test(normalize(sentence))}
+function submitPractice(){let x=activePractice;if(!x)return;let {word,skill}=x,ok=false,answer='';
+if(skill==='comprehensive'){
+ const results={meaning:normalize(document.getElementById('cMeaning').value)==normalize(word.fa),spelling:(()=>{let entered=document.getElementById('cSpelling').value.split(',').map(normalize).filter(Boolean),expected=[word.en,...(word.alts||[])].map(normalize).filter(Boolean);return entered.length===expected.length&&expected.every(v=>entered.includes(v))})(),pronunciation:(word.phonetics||[]).some(p=>p.audio)?!!document.getElementById('cPronunciation')?.checked:null,sentence:(()=>{let v=document.getElementById('cSentence').value.trim();return containsTarget(v,word.en)&&v.split(/\s+/).filter(Boolean).length>=8&&!!document.getElementById('cSentenceChecked')?.checked})()};
+ let labels={meaning:'معنی',spelling:'املا و معادل‌ها',pronunciation:'تلفظ / Shadowing',sentence:'جمله‌سازی'};let lines=[];
+ Object.entries(results).forEach(([k,result])=>{let t=word.tracks[k];if(result===null){lines.push(`<li>${labels[k]}: فایل صوتی موجود نیست؛ پیشرفت این مهارت تغییر نکرد.</li>`);return}if(t.box!==6||!dueNow(t)){lines.push(`<li>${labels[k]}: هنوز موعد آزمون جامع این مهارت نرسیده؛ پیشرفت آن دست‌نخورده ماند.</li>`);return}t.lastReviewed=new Date().toISOString();word.history.push({date:t.lastReviewed,skill:k,box:6,correct:result,comprehensive:true});if(result){t.correct=(t.correct||0)+1;t.box=6;t.due=dueDate(6);lines.push(`<li>✅ ${labels[k]}: موفق</li>`)}else{t.wrong=(t.wrong||0)+1;t.box=1;t.due=dayString(new Date(Date.now()+86400000));lines.push(`<li>❌ ${labels[k]}: نیازمند مرور دوباره از جعبهٔ ۱</li>`)}});
+ document.getElementById('practiceFeedback').innerHTML=`<div class="item"><b>نتیجهٔ آزمون جامع</b><ul>${lines.join('')}</ul><p class="small">هر مهارت مستقل ثبت شد؛ مهارت‌های موفق در جعبهٔ ۶ باقی می‌مانند.</p></div>`;
+ document.getElementById('submitAnswer').classList.add('hidden');save();setTimeout(()=>{qIndex++;showPractice()},3200);return;
+}
+if(skill==='meaning'){answer=document.getElementById('userAnswer').value;ok=[word.fa,...(word.faAlts||[])].some(a=>normalize(answer)===normalize(a))}
+if(skill==='spelling'){answer=document.getElementById('userAnswer').value;let entered=answer.split(',').map(normalize).filter(Boolean);let expected=[word.en,...(x.box>=2?(word.alts||[]):[])].map(normalize).filter(Boolean);ok=entered.length===expected.length&&expected.every(v=>entered.includes(v))}
+if(skill==='sentence'){answer=document.getElementById('userSentence').value.trim();let count=answer.split(/\s+/).filter(Boolean).length;let hasTarget=containsTarget(answer,word.en);let min=x.box===3?3:x.box===4?5:8;let selfChecked=!!document.getElementById('sentenceChecked')?.checked;ok=hasTarget&&count>=min&&selfChecked;}
+if(skill==='pronunciation'){const hasAudio=(word.phonetics||[]).some(p=>p.audio);if(!hasAudio){document.getElementById('practiceFeedback').innerHTML='<div class="warn">برای این واژه فایل صوتی معتبری نداریم؛ پیشرفت تلفظ ثبت نشد.</div>';document.getElementById('submitAnswer').classList.add('hidden');return}ok=!!document.getElementById('shadowDone')?.checked;answer=ok?'تمرین انجام شد':'نیاز به تمرین بیشتر'}
+let t=word.tracks[skill];t.lastReviewed=new Date().toISOString();word.history.push({date:t.lastReviewed,skill,box:t.box,correct:ok});
+if(skill==='pronunciation'||skill==='sentence'){if(ok){t.correct=(t.correct||0)+1;t.box=Math.min(6,t.box+1);t.due=dueDate(t.box)}else{t.wrong=(t.wrong||0)+1;t.due=dayString(new Date(Date.now()+86400000))}}
+else if(ok){t.correct++;t.box=Math.min(6,t.box+1);t.due=dueDate(t.box)}else{t.wrong++;t.box=1;t.due=dayString(new Date(Date.now()+86400000))}
+let feedback=document.getElementById('practiceFeedback');
+if(skill==='pronunciation'){feedback.innerHTML=ok?'<div class="goodbox">تمرین ثبت شد؛ به جعبه بعدی رفتی.</div>':'<div class="warn">در همین جعبه می‌مانی. دوباره با فایل صوتی تمرین کن.</div>'}
+else if(skill==='sentence'){let count=answer.split(/\s+/).filter(Boolean).length,hasTarget=containsTarget(answer,word.en),min=x.box===3?3:x.box===4?5:8;feedback.innerHTML=ok?'<div class="goodbox">جمله ثبت شد. بررسی تعداد کلمات و وجود واژه انجام شد؛ ارزیابی دستور زبان بر اساس تأیید خودت ثبت شد.</div>':`<div class="warn">جمله هنوز کامل ثبت نشد: ${!hasTarget?'واژهٔ هدف را در جمله به کار ببر. ':''}${count<min?'حداقل '+min+' کلمه بنویس. ':''}${!document.getElementById('sentenceChecked')?.checked?'پس از بررسی جمله، گزینهٔ تأیید را فعال کن.':''}</div>`}
+else{let correctAnswer=skill==='meaning'?word.fa:(x.box>=2&&word.alts?.length?[word.en,...word.alts].join(', '):word.en);feedback.innerHTML=ok?'<div class="goodbox">پاسخ درست بود!</div>':`<div class="badbox">پاسخ درست: <b dir="ltr">${esc(correctAnswer)}</b><br>این مهارت به جعبه ۱ برگشت.</div>`}
+document.getElementById('submitAnswer').classList.add('hidden');document.getElementById('finishPractice').classList.add('hidden');save();setTimeout(()=>{qIndex++;showPractice()},2200)}
+function finishPractice(){qIndex++;showPractice()}
+function renderReport(){
+ let allDueItems=allDue();
+ let totalWords=data.books.reduce((n,b)=>n+b.words.length,0);
+ let totalCompleted=data.books.reduce((n,b)=>n+b.words.reduce((m,w)=>m+(w.history||[]).length,0),0);
+ let html=`<div class="grid">
+ <div class="stat"><b>${data.books.length}</b><span class="muted">دفترها</span></div>
+ <div class="stat"><b>${totalWords}</b><span class="muted">کل واژه‌ها</span></div>
+ <div class="stat"><b>${totalCompleted}</b><span class="muted">مرورهای تکمیل‌شده</span></div>
+ <div class="stat"><b>${allDueItems.length}</b><span class="muted">مرورهای باقی‌مانده</span></div>
+ </div>`;
+ data.books.forEach(b=>{
+  let total=b.words.length;
+  let hist=b.words.flatMap(w=>w.history||[]);
+  let pending=allDueItems.filter(x=>x.book.id===b.id).length;
+  let correct=hist.filter(h=>h.correct===true).length;
+  let wrong=hist.filter(h=>h.correct===false).length;
+  let accuracy=(correct+wrong)?Math.round(correct/(correct+wrong)*100)+'%':'—';
+  html+=`<div class="panel"><h3>${esc(b.name)} (${total} واژه)</h3>
+  <div class="grid">
+   <div class="stat"><b>${hist.length}</b><span class="small">مرور تکمیل‌شده</span></div>
+   <div class="stat"><b>${pending}</b><span class="small">مرور باقی‌مانده</span></div>
+   <div class="stat"><b>${correct}</b><span class="small">پاسخ درست</span></div>
+   <div class="stat"><b>${wrong}</b><span class="small">پاسخ نادرست</span></div>
+   <div class="stat"><b>${accuracy}</b><span class="small">درصد پاسخ درست</span></div>
+  </div>
+  <h3 style="margin-top:16px">وضعیت مهارت‌ها</h3>
+  <table><tr><th>مهارت</th><th>تسلط جعبه ۶</th><th>میانگین جعبه</th><th>درست</th><th>نادرست</th><th>مرور باقی‌مانده</th></tr>`;
+  ['meaning','spelling','pronunciation','sentence'].forEach(skill=>{
+   let ts=b.words.map(w=>w.tracks[skill]||makeTrack());
+   let avg=ts.length?(ts.reduce((a,t)=>a+t.box,0)/ts.length).toFixed(1):'—';
+   let mastered=ts.filter(t=>t.box===6).length;
+   let c=ts.reduce((a,t)=>a+(t.correct||0),0);
+   let w=ts.reduce((a,t)=>a+(t.wrong||0),0);
+   let skillDue=allDueItems.filter(x=>x.book.id===b.id&&x.skill===skill).length;
+   html+=`<tr><td>${skillFa(skill)}</td><td>${mastered} از ${total}</td><td>${avg}</td><td>${c}</td><td>${w}</td><td>${skillDue}</td></tr>`;
+  });
+  let now=today(),days=[];
+  for(let i=6;i>=0;i--){
+   let d=new Date(now);d.setDate(d.getDate()-i);let key=dayString(d);
+   days.push({key,label:key.slice(5),count:hist.filter(h=>String(h.date||'').slice(0,10)===key).length});
+  }
+  let max=Math.max(1,...days.map(x=>x.count));
+  html+=`</table><h3 style="margin-top:16px">روند روزانهٔ ۷ روز اخیر</h3>
+  <div class="grid">${days.map(x=>`<div class="stat"><b>${x.count}</b><span class="small">${x.label}</span><div class="progress"><span style="width:${x.count/max*100}%"></span></div></div>`).join('')}</div>
+  <p class="small muted">تعداد مرورهای ثبت‌شده در هر روز؛ شامل همهٔ مهارت‌هاست.</p></div>`;
+ });
+ document.getElementById('reportContent').innerHTML=html;
+}
+function renderHome(){let words=data.books.reduce((n,b)=>n+b.words.length,0),due=allDue().length;document.getElementById('homeStats').innerHTML=`<div class="stat"><b>${data.books.length}</b><span class="muted">دفترها</span></div><div class="stat"><b>${words}</b><span class="muted">واژه‌ها</span></div><div class="stat"><b>${due}</b><span class="muted">مرور امروز</span></div>`;document.getElementById('homeBooks').innerHTML=data.books.map(b=>`<div class="item between"><span>${esc(b.name)}</span><span class="pill">${b.words.length} واژه</span></div>`).join('')||'هنوز دفتری نساختی.'}
+function exportBackup(){if(storageError){document.getElementById('backupStatus').textContent='به‌دلیل خطای خواندن اطلاعات، خروجی خالی ساخته نشد. ابتدا فایل پشتیبان معتبر را بازیابی کن.';return}let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='vajeyar-backup-'+dayString(today())+'.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupStatus').textContent='فایل پشتیبان آماده شد.'}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.books||!Array.isArray(x.books))throw Error('invalid backup');if(!confirm('اطلاعات فعلی با اطلاعات فایل جایگزین شود؟ اگر از اطلاعات فعلی نسخه پشتیبان نداری، ابتدا آن را ذخیره کن.'))return;let restored=normalizeData(x);let serialized=JSON.stringify(restored);localStorage.setItem(KEY,serialized);data=restored;selectedBook=data.books[0]?.id||null;storageError=null;renderAll();document.getElementById('backupStatus').textContent='بازیابی با موفقیت انجام شد.'}catch(err){document.getElementById('backupStatus').textContent='بازیابی انجام نشد؛ فایل نامعتبر است یا ذخیره‌سازی مرورگر در دسترس نیست.';alert('فایل پشتیبان معتبر نیست یا ذخیره‌سازی ممکن نشد. اطلاعات فعلی جایگزین نشد.')}};r.readAsText(f)}
+function renderAll(){document.getElementById('storageWarning')?.classList.toggle('hidden',!storageError);renderBooks();renderWords();renderHome();renderDue();renderReport()}
+renderAll();
+</script>
+</body>
+</html>
